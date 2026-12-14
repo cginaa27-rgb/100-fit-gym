@@ -65,7 +65,7 @@ const deny=n=>`<div class=card style="max-width:480px;margin:30px auto;text-alig
 function login(){const u=$('#lu').value.trim().toLowerCase(),ok=AC[u]&&AC[u]===$('#lp').value;$('#el').textContent=ok?'':'Username atau password salah.';if(!ok)return;S.role=u;if(u=='member'){S.cur=S.db[0];S.toured=false;S.tab='r'}go(HM[u])}
 function logout(){OS(O=>O.logout());S.role=null;S.cur=null;S.pp.on=false;go('home')}
 const OS_APP_ID = '2714b2a0-6e05-4e23-aca1-cb89be5421fe';; // <<< ISI: OneSignal > Settings > Keys & IDs > App ID
-const PT=['booking','reminder','expiry','payment','schedule'],noCfg=()=>/^GANTI/.test(OS_APP_ID);
+const PT=['booking','reminder','expiry','payment','schedule'],noCfg=()=>!OS_APP_ID;
 S.pp={on:false,prefs:{booking:true,reminder:true,expiry:true,payment:true,schedule:true}};
 const uid=()=>S.role=='member'&&S.cur&&S.cur.id||null,lsk=()=>'gymprefs:'+uid();
 const osInit=new Promise(res=>{window.OneSignalDeferred=window.OneSignalDeferred||[];setTimeout(()=>res(null),15000);OneSignalDeferred.push(async O=>{if(noCfg())return res(null);try{await O.init({appId:OS_APP_ID});res(O)}catch(e){console.warn(e);res(null)}})});
